@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Sistema de Monitoramento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">LOGO</div>
+            <div class="system-name">Sistema de Monitoramento</div>
+            
+            <nav class="menu">
+                <a href="index.html" class="menu-item">Dashboard</a>
+                <a href="relatorios.html" class="menu-item">Relatórios</a>
+                <a href="configuracoes.html" class="menu-item active">Configurações</a>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <header>
+                <h1>Configurações</h1>
+                <div class="header-info">
+                    <span id="current-date"></span>
+                </div>
+            </header>
+
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h2>Limites de Alertas</h2>
+                    
+                    <div class="setting-item">
+                        <label for="umidade-min">Umidade Mínima (%):</label>
+                        <input type="number" id="umidade-min" value="30" min="0" max="100">
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="umidade-max">Umidade Máxima (%):</label>
+                        <input type="number" id="umidade-max" value="70" min="0" max="100">
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="temp-min">Temperatura Mínima (°C):</label>
+                        <input type="number" id="temp-min" value="18" min="-10" max="50">
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="temp-max">Temperatura Máxima (°C):</label>
+                        <input type="number" id="temp-max" value="30" min="-10" max="50">
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="co2-max">CO2 Máximo (ppm):</label>
+                        <input type="number" id="co2-max" value="600" min="300" max="2000">
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2>Preferências do Sistema</h2>
+                    
+                    <div class="setting-item">
+                        <label for="update-interval">Intervalo de Atualização (minutos):</label>
+                        <input type="number" id="update-interval" value="5" min="1" max="60">
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="notifications">Notificações:</label>
+                        <select id="notifications">
+                            <option value="enabled">Ativadas</option>
+                            <option value="disabled">Desativadas</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <label for="theme">Tema:</label>
+                        <select id="theme">
+                            <option value="light">Claro</option>
+                            <option value="dark">Escuro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn-save" onclick="salvarConfiguracoes()">Salvar Configurações</button>
+                    <button class="btn-default" onclick="restaurarPadroes()">Restaurar Padrões</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="configurações.js"></script>
+</body>
+</html>

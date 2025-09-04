@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Sistema de Monitoramento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">LOGO</div>
+            <div class="system-name">Sistema de Monitoramento</div>
+            
+            <nav class="menu">
+                <a href="index.html" class="menu-item">Dashboard</a>
+                <a href="relatorios.html" class="menu-item active">Relatórios</a>
+                <a href="configurações.html" class="menu-item">Configurações</a>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <header>
+                <h1>Relatórios</h1>
+                <div class="header-info">
+                    <span id="current-date"></span>
+                </div>
+            </header>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="data-inicio">Data Início:</label>
+                    <input type="date" id="data-inicio">
+                </div>
+                <div class="filter-group">
+                    <label for="data-fim">Data Fim:</label>
+                    <input type="date" id="data-fim">
+                </div>
+                <div class="filter-group">
+                    <label for="tipo-ocorrencia">Tipo de Ocorrência:</label>
+                    <select id="tipo-ocorrencia">
+                        <option value="todos">Todos</option>
+                        <option value="umidade">Umidade</option>
+                        <option value="temperatura">Temperatura</option>
+                        <option value="co2">CO2</option>
+                        <option value="crescimento">Crescimento</option>
+                        <option value="pragas">Pragas</option>
+                    </select>
+                </div>
+                <button class="btn-filter" onclick="filtrarRelatorios()">Filtrar</button>
+            </div>
+            
+            <div class="report-container">
+                <h2>Relatório de Ocorrências</h2>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-data">
+                        <tr>
+                            <td>05/09/2025 10:30</td>
+                            <td>Crescimento</td>
+                            <td>87%</td>
+                            <td class="status-alert">Alerta</td>
+                        </tr>
+                        <tr>
+                            <td>05/09/2025 09:15</td>
+                            <td>Umidade</td>
+                            <td>25%</td>
+                            <td class="status-warning">Atenção</td>
+                        </tr>
+                        <tr>
+                            <td>05/09/2025 08:45</td>
+                            <td>Pragas</td>
+                            <td>Detectado</td>
+                            <td class="status-critical">Crítico</td>
+                        </tr>
+                        <tr>
+                            <td>04/09/2025 16:20</td>
+                            <td>Temperatura</td>
+                            <td>32°C</td>
+                            <td class="status-alert">Alerta</td>
+                        </tr>
+                        <tr>
+                            <td>04/09/2025 14:10</td>
+                            <td>CO2</td>
+                            <td>650ppm</td>
+                            <td class="status-warning">Atenção</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart">
+                    <canvas id="reportChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="relatorios.js"></script>
+</body>
+</html>

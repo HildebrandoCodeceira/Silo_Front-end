@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Monitoramento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">LOGO</div>
+            <div class="system-name">Sistema de Monitoramento</div>
+            
+            <nav class="menu">
+                <a href="index.html" class="menu-item active">Dashboard</a>
+                <a href="relatorios.html" class="menu-item">Relatórios</a>
+                <a href="configurações.html" class="menu-item">Configurações</a>
+            </nav>
+        </aside>
+        
+        <main class="content">
+            <header>
+                <h1>Dashboard</h1>
+                <div class="header-info">
+                    <span id="current-date"></span>
+                </div>
+            </header>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-value">87%</div>
+                    <div class="card-label">Saúde do Sistema</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-value">35%</div>
+                    <div class="card-label">Nível de umidade</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-value">5</div>
+                    <div class="card-label">Alertas</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-value">24°C</div>
+                    <div class="card-label">Temperatura</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-value">450ppm</div>
+                    <div class="card-label">Nível de CO2</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="alerts-container">
+                <h2>Alertas recentes</h2>
+                <ul class="alerts-list" id="recent-alerts">
+                    <li><span class="alert-time">10:30 - 05/09/2025</span> - Alerta de crescimento</li>
+                    <li><span class="alert-time">09:15 - 05/09/2025</span> - Alerta de umidade</li>
+                    <li><span class="alert-time">08:45 - 05/09/2025</span> - Risco de pragas</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
